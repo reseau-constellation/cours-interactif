@@ -59,3 +59,5 @@ thumbs.db
 
 # Code coverage
 coverage
+
+.env
