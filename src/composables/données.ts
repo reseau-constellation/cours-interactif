@@ -44,7 +44,7 @@ export const utiliserDonnées = () => {
   const numérisées = suivre(constl.nuées.tableaux.suivreDonnées, {
     idStructure: ID_NUÉE_DONNÉES,
     idTableau: ID_TABLEAU,
-    filtres: { ignorerAutorisation: true }, // À faire
+    filtresBds: { ignorerAutorisation: true }, // À faire
   });
   const bdsCorresp = suivre(constl.nuées.suivreBds, {
     idNuée: ID_NUÉE_DONNÉES,
