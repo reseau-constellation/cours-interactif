@@ -8,11 +8,13 @@ export default {
     const client = créerConstellation({
       services: {
         hélia: {
-          libp2p: ADRESSE_RELAI ? obtenirOptionsLibp2p({
-            pairsParDéfaut: [ADRESSE_RELAI]
-          }) : undefined
-        }
-      }
+          libp2p: ADRESSE_RELAI
+            ? obtenirOptionsLibp2p({
+                pairsParDéfaut: [ADRESSE_RELAI],
+              })
+            : undefined,
+        },
+      },
     });
     app.config.globalProperties.$constl = client;
     app.provide("constl", client);

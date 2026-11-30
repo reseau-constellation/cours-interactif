@@ -10,7 +10,7 @@ export const URL_DONNÉES_LIEN =
 export const ID_NUÉE_DONNÉES =
   process.env.VITE_ID_NUÉE_DONNÉES ||
   "/constl/nuées/orbitdb/zdpuAvWUWrZouLuJ5PVdEhNJ85tAPPuJcmw3hiDQMRsMkqgoy";
-export const ADRESSE_RELAI = process.env.VITE_ADRESSE_RELAI
+export const ADRESSE_RELAI = process.env.VITE_ADRESSE_RELAI;
 export const ID_TABLEAU = "données";
 
 // À faire : ids variables
