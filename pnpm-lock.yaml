@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@constl/ipa':
-        specifier: ^2.0.4
-        version: 2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^2.0.5
+        version: 2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@constl/vue':
         specifier: ^1.1.1
-        version: 1.1.1(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))
+        version: 1.1.1(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))
       '@lassi-js/kilimukku-vue':
         specifier: ^3.0.0
-        version: 3.0.0(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))
+        version: 3.0.0(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))
       '@mdi/font':
         specifier: 7.4.47
         version: 7.4.47
@@ -278,8 +278,12 @@ packages:
   '@constl/bohr-db@2.3.1':
     resolution: {integrity: sha512-fY01DbdMtdmvq3c9+PWDAD6I0eH8/dmBRAzbC32ZzLofxlNHLtkEWhVhpe7OUCW8WSy4llK5kskSR8pE7ZPfOQ==}
 
-  '@constl/ipa@2.0.4':
-    resolution: {integrity: sha512-PbxLA2kwblxPQPySw1FE5f2fAKce2pjqClZ5iuiZwqV4zuqpJsa5m3J70ptKyFtWzOYzMEOEEBmHInuxH9/ODg==}
+  '@constl/interface@1.0.6':
+    resolution: {integrity: sha512-EpUEq/JBrqCtAfYx78PBv181U+/lGu4SFdAu+HG4FcF+RjCFypZoob7yai2nOon9uG5wQtjdB57j0aRUMHigNA==}
+    engines: {node: '>=20'}
+
+  '@constl/ipa@2.0.5':
+    resolution: {integrity: sha512-Lfo8lngGTAHZEYX9RB8NnFVwfqiC3D1QSmAMAaNr4r1nn/47o32W5/eMmc0QX18YnxOnHP4XRgdNwA5guqr+tg==}
     engines: {node: '>=20'}
 
   '@constl/mandataire@3.3.0':
@@ -4592,12 +4596,17 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
+  '@constl/interface@1.0.6':
+    dependencies:
+      genversion: 3.2.0
+
+  '@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)':
     dependencies:
       '@chainsafe/libp2p-noise': 17.0.0
       '@chainsafe/libp2p-yamux': 8.0.1
       '@chriscdn/promise-semaphore': 4.0.1
       '@constl/bohr-db': 2.3.1(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@constl/interface': 1.0.6
       '@constl/mandataire': 3.3.0
       '@constl/utils-ipa': 3.2.0
       '@e965/xlsx': 0.20.3
@@ -4737,13 +4746,13 @@ snapshots:
       uint8arrays: 6.1.1
       wherearewe: 2.0.1
 
-  '@constl/vue@1.1.1(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))':
+  '@constl/vue@1.1.1(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@chriscdn/promise-semaphore': 3.1.3
       '@constl/utils-ipa': 3.2.0
       deep-equal: 2.2.3
       ennikkai: 2.3.7
-      nuchabal: 3.2.7(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))
+      nuchabal: 3.2.7(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))
       tiny-typed-emitter: 2.1.0
       uuid: 14.0.3
       vue: 3.5.46(typescript@6.0.3)
@@ -5135,9 +5144,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lassi-js/kili@0.3.16(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))':
+  '@lassi-js/kili@0.3.16(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))':
     dependencies:
-      '@constl/ipa': 2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@constl/ipa': 2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@constl/utils-ipa': 1.0.5
       '@orbitdb/core': 2.5.0
       deepcopy: 2.1.0
@@ -5147,7 +5156,7 @@ snapshots:
       '@constl/utils-ipa': 3.2.0
       '@orbitdb/core': 4.0.0
 
-  '@lassi-js/kilimukku-vue@3.0.0(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))':
+  '@lassi-js/kilimukku-vue@3.0.0(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@chriscdn/promise-semaphore': 4.0.1
       '@lassi-js/kili': 1.0.1
@@ -5155,7 +5164,7 @@ snapshots:
       '@types/lodash-es': 4.17.12
       ennikkai: 3.0.0(@lassi-js/kili@1.0.1)
       lodash-es: 4.18.1
-      nuchabal: 4.0.0(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(@lassi-js/kili@1.0.1)
+      nuchabal: 4.0.0(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(@lassi-js/kili@1.0.1)
       uuid: 14.0.3
       vue: 3.5.46(typescript@6.0.3)
     transitivePeerDependencies:
@@ -8750,16 +8759,16 @@ snapshots:
 
   nostics@1.4.0: {}
 
-  nuchabal@3.2.7(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)):
+  nuchabal@3.2.7(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)):
     dependencies:
-      '@constl/ipa': 2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
-      '@lassi-js/kili': 0.3.16(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))
+      '@constl/ipa': 2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@lassi-js/kili': 0.3.16(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))
       deepmerge: 4.3.1
       events: 3.3.0
 
-  nuchabal@4.0.0(@constl/ipa@2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(@lassi-js/kili@1.0.1):
+  nuchabal@4.0.0(@constl/ipa@2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2))(@lassi-js/kili@1.0.1):
     dependencies:
-      '@constl/ipa': 2.0.4(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
+      '@constl/ipa': 2.0.5(debug@4.4.3(supports-color@10.2.2))(react-native@0.88.1(@babel/core@7.29.16(supports-color@10.2.2))(react@19.3.1)(supports-color@10.2.2))(supports-color@10.2.2)
       '@lassi-js/kili': 1.0.1
       '@types/node': 26.6.11
       deepmerge: 4.3.1

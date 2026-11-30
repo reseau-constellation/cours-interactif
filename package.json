@@ -11,7 +11,7 @@
     "compiler:données": ""
   },
   "dependencies": {
-    "@constl/ipa": "^2.0.4",
+    "@constl/ipa": "^2.0.5",
     "@constl/vue": "^1.1.1",
     "@lassi-js/kilimukku-vue": "^3.0.0",
     "@mdi/font": "7.4.47",

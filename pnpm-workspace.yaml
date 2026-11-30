@@ -10,3 +10,4 @@ minimumReleaseAgeExclude:
   - ennikkai@3.0.0
   - nuchabal@4.0.0
   - '@constl/vue@1.1.1'
+  - '@constl/ipa@2.0.5'
