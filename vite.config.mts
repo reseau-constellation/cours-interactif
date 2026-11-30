@@ -143,7 +143,7 @@ export default defineConfig({
     },
   },
   build: {
-    target: "nodenext",
+    target: "node26",
     rollupOptions: {
       input: join(PACKAGE_ROOT, "index.html"),
       external: dépendancesÀExclure,
