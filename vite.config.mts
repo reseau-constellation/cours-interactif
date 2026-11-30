@@ -8,7 +8,13 @@ import { join } from "node:path";
 import rollupNodePolyFill from "rollup-plugin-polyfill-node";
 import nodePolyfills from "@rolldown/plugin-node-polyfills";
 
-import { defineConfig, Plugin, PluginOption, ResolvedConfig, UserConfig } from "vite";
+import {
+  defineConfig,
+  Plugin,
+  PluginOption,
+  ResolvedConfig,
+  UserConfig,
+} from "vite";
 
 const PACKAGE_ROOT = import.meta.dirname;
 const PROJECT_ROOT = PACKAGE_ROOT;
@@ -56,7 +62,7 @@ const générerExtentions: () => PluginOption[] = () => {
         },
       },
     },
-    viteIgnoreStaticImport(dépendancesÀExclure)
+    viteIgnoreStaticImport(dépendancesÀExclure),
   ];
   return extentions;
 };
@@ -76,7 +82,7 @@ function viteIgnoreStaticImport(importKeys: string[]) {
       const VALID_ID_PREFIX = `/@id/`;
       const reg = new RegExp(
         `${VALID_ID_PREFIX}(${importKeys.join("|")})`,
-        "g"
+        "g",
       );
       // @ts-expect-error
       resolvedConfig.plugins.push({

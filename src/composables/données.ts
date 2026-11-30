@@ -1,7 +1,4 @@
-import {
-  computed,
-  inject,
-} from "vue";
+import { computed, inject } from "vue";
 import median from "just-median";
 
 import { InfoObservation, données, stations } from "@/données/népal";
@@ -122,10 +119,13 @@ export const utiliserDonnées = () => {
     });
   };
 
-  const mesContributions = suivre(constl.bds.tableaux.suivreDonnées<ÉlémentDonnéesPluvio>, {
-    idStructure: idBdDonnées.value!,
-    idTableau: ID_TABLEAU,
-  });
+  const mesContributions = suivre(
+    constl.bds.tableaux.suivreDonnées<ÉlémentDonnéesPluvio>,
+    {
+      idStructure: idBdDonnées.value!,
+      idTableau: ID_TABLEAU,
+    },
+  );
 
   const choisirObservationAléatoire = ({
     idStation,
@@ -182,7 +182,7 @@ export const utiliserDonnées = () => {
     if (!idBdDonnées.value)
       throw new Error("Base de données locales pas encore initialisée");
     const idBdDonnéesExistante = idBdDonnées.value;
-    
+
     const données = mesContributions.value;
     if (données)
       await Promise.all(
