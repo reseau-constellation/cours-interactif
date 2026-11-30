@@ -15,11 +15,7 @@ const extentionCompatible = (ext: string): boolean => {
 };
 
 export const plateforme = ():
-  | "windows"
-  | "mac"
-  | "linux"
-  | "téléphoneOuTablette"
-  | undefined => {
+  "windows" | "mac" | "linux" | "téléphoneOuTablette" | undefined => {
   if (platform.os?.family?.includes("Ubuntu")) {
     return "linux";
   } else if (platform.os?.family?.includes("OS X")) {

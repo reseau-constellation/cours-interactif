@@ -12,12 +12,7 @@
           <v-list-subheader>Mon Id Constellation</v-list-subheader>
           <v-list-item>{{ monIdCompte }}</v-list-item>
           <v-list-subheader>Connexions Constellation</v-list-subheader>
-          <v-list-item
-            v-for="c in membres"
-            :title="c.infoMembre.idCompte"
-            :subtitle="c.vuÀ"
-          >
-          </v-list-item>
+          <v-list-item v-for="c in membres" :title="c.idCompte"> </v-list-item>
           <v-list-subheader>Mon Id Libp2p</v-list-subheader>
           <v-list-item>{{ monIdLibp }}</v-list-item>
           <v-list-subheader>Connexions SFIP</v-list-subheader>
@@ -33,16 +28,16 @@
   </v-dialog>
 </template>
 <script setup lang="ts">
-import { suivre, utiliserConstellation } from "@/composables/données";
+import { utiliserConstellation } from "@/composables/données";
 import { ref } from "vue";
-import { obt } from "@constl/vue";
+import { obt, suivre } from "@constl/vue";
 
 const dialogue = ref(false);
 
 const constl = utiliserConstellation();
-const connexionsSfip = suivre(constl.réseau.suivreConnexionsPostesSFIP);
-const monIdLibp = obt(constl.obtIdLibp2p);
+const connexionsSfip = suivre(constl.réseau.suivreConnexionsLibp2p);
+const monIdLibp = obt(constl.compte.obtIdLibp2p);
 
-const monIdCompte = suivre(constl.suivreIdCompte);
-const membres = suivre(constl.réseau.suivreConnexionsMembres);
+const monIdCompte = suivre(constl.compte.suivreIdCompte);
+const membres = suivre(constl.réseau.suivreConnexionsComptes);
 </script>

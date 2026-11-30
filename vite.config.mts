@@ -6,18 +6,15 @@ import vuetify, { transformAssetUrls } from "vite-plugin-vuetify";
 import { join } from "node:path";
 
 import rollupNodePolyFill from "rollup-plugin-polyfill-node";
-import { NodeGlobalsPolyfillPlugin } from "@esbuild-plugins/node-globals-polyfill";
-import builtins from "rollup-plugin-node-builtins";
-import axios from "axios";
-import { createWriteStream, existsSync, writeFileSync } from "node:fs";
-import { promisify } from "node:util";
-import stream from "stream";
+import nodePolyfills from "@rolldown/plugin-node-polyfills";
 
-const PACKAGE_ROOT = __dirname;
+import { defineConfig, Plugin, PluginOption, ResolvedConfig, UserConfig } from "vite";
+
+const PACKAGE_ROOT = import.meta.dirname;
 const PROJECT_ROOT = PACKAGE_ROOT;
 
-const générerExtentions = () => {
-  const extentions = [
+const générerExtentions: () => PluginOption[] = () => {
+  const extentions: PluginOption[] = [
     vue({ template: { transformAssetUrls } }),
     // https://github.com/vuetifyjs/vuetify-loader/tree/next/packages/vite-plugin
     vuetify({
@@ -35,10 +32,7 @@ const générerExtentions = () => {
       },
     }),
 
-    NodeGlobalsPolyfillPlugin({
-      buffer: true,
-      process: true,
-    }),
+    nodePolyfills(),
     {
       name: "vite:global-polyfill",
       transformIndexHtml: {
@@ -62,13 +56,43 @@ const générerExtentions = () => {
         },
       },
     },
-    builtins({
-      fs: true,
-    }),
+    viteIgnoreStaticImport(dépendancesÀExclure)
   ];
   return extentions;
 };
-
+function viteIgnoreStaticImport(importKeys: string[]) {
+  return {
+    name: "vite-plugin-ignore-static-import",
+    enforce: "pre",
+    // 1. insert to optimizeDeps.exclude to prevent pre-transform
+    config(config: UserConfig) {
+      config.optimizeDeps = {
+        ...(config.optimizeDeps ?? {}),
+        exclude: [...(config.optimizeDeps?.exclude ?? []), ...importKeys],
+      };
+    },
+    // 2. push a plugin to rewrite the 'vite:import-analysis' prefix
+    configResolved(resolvedConfig: ResolvedConfig) {
+      const VALID_ID_PREFIX = `/@id/`;
+      const reg = new RegExp(
+        `${VALID_ID_PREFIX}(${importKeys.join("|")})`,
+        "g"
+      );
+      // @ts-expect-error
+      resolvedConfig.plugins.push({
+        name: "vite-plugin-ignore-static-import-replace-idprefix",
+        transform: (code) =>
+          reg.test(code) ? code.replace(reg, (m, s1) => s1) : code,
+      } as Plugin);
+    },
+    // 3. rewrite the id before 'vite:resolve' plugin transform to 'node_modules/...'
+    resolveId: (id: string) => {
+      if (importKeys.includes(id)) {
+        return { id, external: true };
+      }
+    },
+  };
+}
 const générerAliasRésolution = () => {
   const commun = {
     "@/": join(PACKAGE_ROOT, "src") + "/",
@@ -85,8 +109,7 @@ const générerAliasRésolution = () => {
   });
 };
 
-// Pareil pour Électron ou non, parce qu'ici il s'agit de la partie interface (rendu)
-const dépendsÀExclure = [
+const dépendancesÀExclure = [
   "chokidar",
   "@libp2p/tcp",
   "@libp2p/mdns",
@@ -96,10 +119,9 @@ const dépendsÀExclure = [
 ];
 
 /**
- * @type {import('vite').UserConfig}
  * @see https://vitejs.dev/config/
  */
-const config = {
+export default defineConfig({
   mode: process.env.MODE,
   root: PACKAGE_ROOT,
   envDir: PROJECT_ROOT,
@@ -107,7 +129,7 @@ const config = {
     alias: générerAliasRésolution(),
     extensions: [".js", ".json", ".jsx", ".mjs", ".ts", ".tsx", ".vue"],
   },
-  base: "/egu24/", // pourÉlectron ? '' : '/iug/', // Plus nécessaire maintenant qu'on est sur appli.réseau-constellation.ca/
+  base: "/cours-interactif/", // pourÉlectron ? '' : '/iug/', // Uniquement nécessaire quand on est sur github.io/{mon-dépôt}, et non sur notre propre domaine tel que appli.réseau-constellation.ca/
   server: {
     port: 3000,
     fs: {
@@ -115,36 +137,20 @@ const config = {
     },
   },
   build: {
-    target: "esnext",
+    target: "nodenext",
     rollupOptions: {
       input: join(PACKAGE_ROOT, "index.html"),
-      external: dépendsÀExclure,
+      external: dépendancesÀExclure,
       plugins: [rollupNodePolyFill()],
     },
     emptyOutDir: true,
     reportCompressedSize: false,
   },
   optimizeDeps: {
-    exclude: dépendsÀExclure,
-    esbuildOptions: {
-      target: "esnext",
-    },
-  },
-  test: {
-    environment: "happy-dom",
-    server: {
-      deps: {
-        inline: ["vuetify"],
-      },
-    },
-    coverage: {
-      provider: "istanbul",
-    },
+    exclude: dépendancesÀExclure,
   },
   plugins: générerExtentions(),
-};
-
-export default config;
+});
 
 /*
 const urls = [

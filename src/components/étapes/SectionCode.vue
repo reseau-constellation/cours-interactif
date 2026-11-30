@@ -50,15 +50,16 @@
   </etape-cours>
 </template>
 <script setup lang="ts">
-import { கிளிமூக்கை_பயன்படுத்து } from "@lassi-js/kilimukku-vue";
+import { மொழியாக்கத்தைப்_பயன்படுத்து } from "@lassi-js/kilimukku-vue";
 import { useDisplay } from "vuetify";
 
 import EtapeCours from "@/components/ÉtapeCours.vue";
 import CarteLien from "./communs/CarteLien.vue";
 import { COURRIEL_CONTACT, ID_NUÉE_DONNÉES } from "@/const";
 import { ouvrirLien } from "@/utils/utils";
-import { utiliserConstellation, suivre } from "@/composables/données";
+import { utiliserConstellation } from "@/composables/données";
 import { computed } from "vue";
+import { suivre } from "@constl/vue";
 
 defineProps<{
   nEtapes: number;
@@ -71,17 +72,19 @@ const émettre = defineEmits<{
 
 const { mdAndUp } = useDisplay();
 
-const { மொழியாக்கம்_பயன்படுத்து } = கிளிமூக்கை_பயன்படுத்து();
-const { $மொ: t } = மொழியாக்கம்_பயன்படுத்து({});
+const { $மொ: t } = மொழியாக்கத்தைப்_பயன்படுத்து({});
 
 const constl = utiliserConstellation();
 
-const idsBds = suivre(constl.bds.rechercherBdsParNuée, {
+const monIdCompte = suivre(constl.compte.suivreIdCompte);
+
+const idsBds = suivre(constl.nuées.suivreBds, {
   idNuée: ID_NUÉE_DONNÉES,
+  idCompte: monIdCompte,
 });
 
 const lienAppli = computed(() =>
-  idsBds.value
+  idsBds.value && idsBds.value.length
     ? `https://appli.réseau-constellation.ca/#/données/bd/${encodeURIComponent(idsBds.value[0])}`
     : undefined,
 );

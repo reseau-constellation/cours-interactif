@@ -1,23 +1,13 @@
 import {
-  ComputedRef,
-  Ref,
   computed,
   inject,
-  onMounted,
-  onUnmounted,
-  ref,
 } from "vue";
 import median from "just-median";
 
+import { InfoObservation, données, stations } from "@/données/népal";
+import { Constellation } from "@constl/ipa";
 import {
-  InfoObservation,
-  InfoStation,
-  données,
-  stations,
-} from "@/données/népal";
-import { Constellation, types } from "@constl/ipa";
-import {
-  CLEF_TABLEAU,
+  ID_TABLEAU,
   ID_COL_HORO,
   ID_COL_ID,
   ID_COL_LAT,
@@ -25,52 +15,15 @@ import {
   ID_COL_PRECIP,
   ID_NUÉE_DONNÉES,
   SCHÉMA_DONNÉES,
-  élémentDonnéesPluvio,
+  ÉlémentDonnéesPluvio,
 } from "@/const";
+
+import { suivre } from "@constl/vue";
 
 export const utiliserConstellation = (): Constellation => {
   const constl = inject<Constellation>("constl");
   if (constl) return constl;
   throw new Error("Constellation n'est pas trouvable.");
-};
-
-export const suivre = <
-  U,
-  V extends U | undefined,
-  W extends
-    | types.schémaFonctionOublier
-    | types.schémaRetourFonctionRechercheParProfondeur
-    | types.schémaRetourFonctionRechercheParN,
-  T extends { [clef: string]: types.élémentsBd | undefined } = Record<
-    string,
-    never
-  >,
->(
-  fonc: (args: T & { f: types.schémaFonctionSuivi<U> }) => Promise<W>,
-  args: T = {} as T,
-  défaut?: V,
-): ComputedRef<U | V> => {
-  const val = ref(défaut) as Ref<U | V>;
-
-  let fOublier: types.schémaFonctionOublier | undefined = undefined;
-
-  const argsFinaux = {
-    ...args,
-    f: (x: U) => (val.value = x),
-  };
-  onMounted(async () => {
-    const résultat = await fonc(argsFinaux);
-    if (résultat instanceof Function) {
-      fOublier = résultat;
-    } else {
-      fOublier = résultat?.fOublier;
-    }
-  });
-  onUnmounted(async () => {
-    if (fOublier) await fOublier();
-  });
-
-  return computed(() => val.value);
 };
 
 const moyenne = (x: number[]) => {
@@ -87,15 +40,16 @@ const écartType = (x: number[]) => {
 export const utiliserDonnées = () => {
   const constl = utiliserConstellation();
 
-  const numérisées = suivre(
-    constl.nuées.suivreDonnéesTableauNuée<élémentDonnéesPluvio>,
-    {
-      idNuée: ID_NUÉE_DONNÉES,
-      clefTableau: CLEF_TABLEAU,
-      vérifierAutorisation: false, // À faire
-    },
-  );
-  const bdsCorresp = suivre(constl.nuées.suivreBdsCorrespondantes, {
+  const idBdDonnées = suivre(constl.bds.suivreBdUnique, {
+    schéma: SCHÉMA_DONNÉES,
+  });
+
+  const numérisées = suivre(constl.nuées.tableaux.suivreDonnées, {
+    idStructure: ID_NUÉE_DONNÉES,
+    idTableau: ID_TABLEAU,
+    filtres: { ignorerAutorisation: true }, // À faire
+  });
+  const bdsCorresp = suivre(constl.nuées.suivreBds, {
     idNuée: ID_NUÉE_DONNÉES,
   });
 
@@ -108,20 +62,20 @@ export const utiliserDonnées = () => {
 
       const numériséesStation = numérisées.value.filter(
         (d) =>
-          d.élément.données[ID_COL_LAT] === latStation &&
-          d.élément.données[ID_COL_LONG] === longStation,
+          d.données.données[ID_COL_LAT] === latStation &&
+          d.données.données[ID_COL_LONG] === longStation,
       );
 
       const dates = [
         ...new Set(
-          numériséesStation.map((d) => d.élément.données[ID_COL_HORO]),
+          numériséesStation.map((d) => d.données.données[ID_COL_HORO]),
         ),
       ];
       const parDates = dates.map((d) => ({
         date: d,
         vals: numériséesStation
-          .filter((x) => x.élément.données[ID_COL_HORO] === d)
-          .map((x) => x.élément.données[ID_COL_PRECIP]),
+          .filter((x) => x.données.données[ID_COL_HORO] === d)
+          .map((x) => x.données.données[ID_COL_PRECIP]),
       }));
 
       const médianeParDate = parDates
@@ -150,28 +104,28 @@ export const utiliserDonnées = () => {
     if (!station)
       throw new Error(`Station ${obs.station} introuvable dans les données.`);
 
-    return await constl.bds.ajouterÉlémentÀTableauUnique({
-      schémaBd: SCHÉMA_DONNÉES,
-      idNuéeUnique: ID_NUÉE_DONNÉES,
-      clefTableau: CLEF_TABLEAU,
-      vals: {
-        [ID_COL_ID]: obs.id,
-        [ID_COL_HORO]: obs.horo,
-        [ID_COL_LAT]: station.coords[0],
-        [ID_COL_LONG]: station.coords[1],
-        [ID_COL_PRECIP]: précip,
-      },
+    if (!idBdDonnées.value)
+      throw new Error("Base de données locales pas encore initialisée");
+
+    return await constl.bds.tableaux.ajouterÉléments({
+      idStructure: idBdDonnées.value,
+      idTableau: ID_TABLEAU,
+      éléments: [
+        {
+          [ID_COL_ID]: obs.id,
+          [ID_COL_HORO]: obs.horo,
+          [ID_COL_LAT]: station.coords[0],
+          [ID_COL_LONG]: station.coords[1],
+          [ID_COL_PRECIP]: précip,
+        },
+      ],
     });
   };
 
-  const mesContributions = suivre(
-    constl.bds.suivreDonnéesDeTableauUnique<élémentDonnéesPluvio>,
-    {
-      schémaBd: SCHÉMA_DONNÉES,
-      idNuéeUnique: ID_NUÉE_DONNÉES,
-      clefTableau: CLEF_TABLEAU,
-    },
-  );
+  const mesContributions = suivre(constl.bds.tableaux.suivreDonnées<ÉlémentDonnéesPluvio>, {
+    idStructure: idBdDonnées.value!,
+    idTableau: ID_TABLEAU,
+  });
 
   const choisirObservationAléatoire = ({
     idStation,
@@ -197,10 +151,12 @@ export const utiliserDonnées = () => {
   };
 
   const effacer = async (id: string) => {
-    return await constl.bds.effacerÉlémentDeTableauUnique({
-      schémaBd: SCHÉMA_DONNÉES,
-      idNuéeUnique: ID_NUÉE_DONNÉES,
-      clefTableau: CLEF_TABLEAU,
+    if (!idBdDonnées.value)
+      throw new Error("Base de données locales pas encore initialisée");
+
+    return await constl.bds.tableaux.effacerÉlément({
+      idStructure: idBdDonnées.value,
+      idTableau: ID_TABLEAU,
       idÉlément: id,
     });
   };
@@ -210,24 +166,30 @@ export const utiliserDonnées = () => {
   };
 
   const exporterDonnées = async () => {
-    console.log("ici on va exporter")
-    await constl.nuées.exporterDonnéesNuée({
+    if (!idBdDonnées.value)
+      throw new Error("Base de données locales pas encore initialisée");
+    await constl.nuées.exporterDonnées({
       idNuée: ID_NUÉE_DONNÉES,
-      langues: ["fr"],
-      clefTableau: CLEF_TABLEAU,
-      vérifierAutorisation: false, // À faire
+      langues: ["fra"],
+      idsTableaux: [ID_TABLEAU],
+      filtresBds: {
+        ignorerAutorisation: true, // À faire
+      },
     });
   };
 
   const effacerDonnées = async () => {
+    if (!idBdDonnées.value)
+      throw new Error("Base de données locales pas encore initialisée");
+    const idBdDonnéesExistante = idBdDonnées.value;
+    
     const données = mesContributions.value;
     if (données)
       await Promise.all(
         données.map((d) =>
-          constl.bds.effacerÉlémentDeTableauUnique({
-            schémaBd: SCHÉMA_DONNÉES,
-            idNuéeUnique: ID_NUÉE_DONNÉES,
-            clefTableau: CLEF_TABLEAU,
+          constl.bds.tableaux.effacerÉlément({
+            idStructure: idBdDonnéesExistante,
+            idTableau: ID_TABLEAU,
             idÉlément: d.id,
           }),
         ),

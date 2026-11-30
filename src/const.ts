@@ -1,3 +1,5 @@
+import type { SchémaBd } from "@constl/interface/bds";
+
 export const COURRIEL_CONTACT = "julien.malard@mail.mcgill.ca";
 export const URL_CODE_SOURCE = "https://github.com/reseau-constellation";
 export const URL_DONNÉES_EXEMPLE =
@@ -7,20 +9,20 @@ export const URL_DONNÉES_LIEN =
 
 export const ID_NUÉE_DONNÉES =
   process.env.VITE_ID_NUÉE_DONNÉES ||
-  "/orbitdb/zdpuAvWUWrZouLuJ5PVdEhNJ85tAPPuJcmw3hiDQMRsMkqgoy";
-export const CLEF_TABLEAU = "11df704f-0b99-41f9-92fb-e8394ab83f88";
+  "/constl/nuées/orbitdb/zdpuAvWUWrZouLuJ5PVdEhNJ85tAPPuJcmw3hiDQMRsMkqgoy";
+export const ID_TABLEAU = "données";
 
 // À faire : ids variables
 export const ID_VAR_ID =
-  "/orbitdb/zdpuAwz2z5zKLHzKrdWY5bytWudXc6B2XCdH8x2uKj7HBxoYq";
+  "/constl/variables/orbitdb/zdpuAwz2z5zKLHzKrdWY5bytWudXc6B2XCdH8x2uKj7HBxoYq";
 export const ID_VAR_HORO =
-  "/orbitdb/zdpuArcD64xg1vnrGutGyMSESiGQomXFxAxy4kPTUP1L6bDzV";
+  "/constl/variables/orbitdb/zdpuArcD64xg1vnrGutGyMSESiGQomXFxAxy4kPTUP1L6bDzV";
 export const ID_VAR_LAT =
-  "/orbitdb/zdpuAycMzQDbpJt6xvMjWGAHyn2Wya6RS6hQcKdK9QNZispex";
+  "/constl/variables/orbitdb/zdpuAycMzQDbpJt6xvMjWGAHyn2Wya6RS6hQcKdK9QNZispex";
 export const ID_VAR_LONG =
-  "/orbitdb/zdpuAzaZ3u9oPYqF9gukynpSvM2fMxSCD4wLx4qrxcq9R8A8k";
+  "/constl/variables/orbitdb/zdpuAzaZ3u9oPYqF9gukynpSvM2fMxSCD4wLx4qrxcq9R8A8k";
 export const ID_VAR_PRECIP =
-  "/orbitdb/zdpuB2fu7mWLyhMxxBatYBPsBCiQcMW6xqsggb9HMKHZcnMtt";
+  "/constl/variables/orbitdb/zdpuB2fu7mWLyhMxxBatYBPsBCiQcMW6xqsggb9HMKHZcnMtt";
 
 export const ID_COL_ID = "idObservation";
 export const ID_COL_HORO = "heureObservation";
@@ -28,7 +30,7 @@ export const ID_COL_LAT = "latitude";
 export const ID_COL_LONG = "longitude";
 export const ID_COL_PRECIP = "précipitation";
 
-export type élémentDonnéesPluvio = {
+export type ÉlémentDonnéesPluvio = {
   [ID_COL_ID]: string;
   [ID_COL_HORO]: number;
   [ID_COL_LAT]: number;
@@ -36,12 +38,12 @@ export type élémentDonnéesPluvio = {
   [ID_COL_PRECIP]: number;
 };
 
-export const SCHÉMA_DONNÉES = {
+export const SCHÉMA_DONNÉES: SchémaBd = {
   licence: "ODbl-1_0",
   nuées: [ID_NUÉE_DONNÉES],
-  tableaux: [
-    {
-      clef: CLEF_TABLEAU,
+  clefUnique: ID_NUÉE_DONNÉES,
+  tableaux: {
+    [ID_TABLEAU]: {
       cols: [
         {
           idVariable: ID_VAR_ID,
@@ -65,5 +67,5 @@ export const SCHÉMA_DONNÉES = {
         },
       ],
     },
-  ],
+  },
 };

@@ -51,12 +51,11 @@
 <script setup lang="ts">
 import {
   எண்களைப்_பயன்படுத்து,
-  கிளிமூக்கை_பயன்படுத்து,
+  மொழியாக்கத்தைப்_பயன்படுத்து,
 } from "@lassi-js/kilimukku-vue";
 import type { InfoObservation, InfoStation } from "@/données/népal";
 
 import { computed, ref } from "vue";
-import { useDisplay } from "vuetify";
 
 const props = defineProps<{
   station: InfoStation;
@@ -68,9 +67,7 @@ const émettre = defineEmits<{
   (e: "prendrePhoto"): void;
 }>();
 
-const { mdAndUp } = useDisplay();
-const { மொழியாக்கம்_பயன்படுத்து } = கிளிமூக்கை_பயன்படுத்து();
-const { $மொ: t, மொ: t_ } = மொழியாக்கம்_பயன்படுத்து();
+const { $மொ: t } = மொழியாக்கத்தைப்_பயன்படுத்து();
 const { எண்ணை_வடிவூட்டு } = எண்களைப்_பயன்படுத்து();
 
 // Station
