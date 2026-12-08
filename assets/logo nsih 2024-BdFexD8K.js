@@ -1,0 +1,1 @@
+var e=`/cours-interactif/assets/logo%20nsih%202024-6Fn_fr1W.png`;export{e as default};

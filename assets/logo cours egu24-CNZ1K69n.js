@@ -1,0 +1,1 @@
+var e=`/cours-interactif/assets/logo%20cours%20egu24-DlfUC8gZ.png`;export{e as default};
