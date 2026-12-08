@@ -1,3 +1,4 @@
+// @ts-ignore
 import type { SchémaBd } from "@constl/interface/bds";
 
 export const COURRIEL_CONTACT = "julien.malard@mail.mcgill.ca";
