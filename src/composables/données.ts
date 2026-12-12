@@ -168,10 +168,11 @@ export const utiliserDonnées = () => {
   const exporterDonnées = async () => {
     if (!idBdDonnées.value)
       throw new Error("Base de données locales pas encore initialisée");
-    await constl.nuées.exporterDonnées({
+    await constl.nuées.exporterÀFichier({
       idNuée: ID_NUÉE_DONNÉES,
       langues: ["fra"],
       idsTableaux: [ID_TABLEAU],
+      inclureDocuments: false,
       filtresBds: {
         ignorerAutorisation: true, // À faire
       },
