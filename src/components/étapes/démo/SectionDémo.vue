@@ -73,9 +73,9 @@
       </v-card>
       <v-divider class="my-4" />
     </v-col>
-    <v-dialog v-model="dialogueVisible">
+    <v-dialog v-if="stationSélectionnée" v-model="dialogueVisible">
       <EntreeDonnee
-        :station="stationSélectionnée!"
+        :station="stationSélectionnée"
         :observation="observation"
         :en-soumission="enSoumission"
         @soumettre="(x) => soumettreDonnée(x.précip)"
