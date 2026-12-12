@@ -1,4 +1,4 @@
-import { computed, inject } from "vue";
+import { computed, inject, unref } from "vue";
 import median from "just-median";
 
 import { InfoObservation, données, stations } from "@/données/népal";
@@ -184,7 +184,7 @@ export const utiliserDonnées = () => {
       throw new Error("Base de données locales pas encore initialisée");
     const idBdDonnéesExistante = idBdDonnées.value;
 
-    const données = mesContributions.value;
+    const données = unref(mesContributions.value);
     if (données)
       await Promise.all(
         données.map((d) =>
@@ -205,6 +205,7 @@ export const utiliserDonnées = () => {
     contribuer,
     effacer,
     imageDeDonnée,
+    idBdDonnées,
     mesContributions,
     exporterDonnées,
     bdsCorresp,
