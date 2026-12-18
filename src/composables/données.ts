@@ -122,7 +122,7 @@ export const utiliserDonnées = () => {
   const mesContributions = suivre(
     constl.bds.tableaux.suivreDonnées<ÉlémentDonnéesPluvio>,
     {
-      idStructure: idBdDonnées.value!,
+      idStructure: computed(()=>idBdDonnées.value),
       idTableau: ID_TABLEAU,
     },
   );
@@ -172,6 +172,7 @@ export const utiliserDonnées = () => {
       idNuée: ID_NUÉE_DONNÉES,
       langues: ["fra"],
       idsTableaux: [ID_TABLEAU],
+      formatDocu: "ods",
       inclureDocuments: false,
       filtresBds: {
         ignorerAutorisation: true, // À faire
