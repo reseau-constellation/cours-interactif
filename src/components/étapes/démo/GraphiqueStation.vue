@@ -181,7 +181,7 @@ onMounted(() => {
     // Animation
     svg
       .selectAll<SVGSVGElement, unknown>(".bar")
-      .transition()
+      ?.transition()
       .duration(800)
       .attr("y", function (d) {
         return y(
