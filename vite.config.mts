@@ -122,6 +122,7 @@ const dépendancesÀExclure = [
   "env-paths",
   "datastore-fs",
   "blockstore-fs",
+  "zip-a-folder"
 ];
 
 /**
