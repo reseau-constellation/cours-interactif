@@ -31,7 +31,7 @@ importers:
         version: 6.0.3
       core-js:
         specifier: ^3.51.0
-        version: 3.51.0
+        version: 3.52.0
       d3:
         specifier: ^7.9.2
         version: 7.9.2
@@ -1787,8 +1787,8 @@ packages:
     resolution: {integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==}
     engines: {node: '>=18'}
 
-  core-js@3.51.0:
-    resolution: {integrity: sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==}
+  core-js@3.52.0:
+    resolution: {integrity: sha512-mlIMGqd1XxzbdIJzEYnhj5V/z4ciyZ4V4xsw13z2ZINqviuET66XPGcqsUIWd4pcu7DIc9Ar/p9iwZV6PNDviA==}
 
   core-util-is@1.0.3:
     resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
@@ -6102,7 +6102,7 @@ snapshots:
 
   cookie@1.1.1: {}
 
-  core-js@3.51.0: {}
+  core-js@3.52.0: {}
 
   core-util-is@1.0.3: {}
 
